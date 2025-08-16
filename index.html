@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vicky Zhang CPA - Expert Accounting and Tax Solutions</title>
+    <style>
+        /* Inline CSS to ensure it works */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo h1 {
+            color: #2c5aa0;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            color: #2c5aa0;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 120px 0 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(44, 90, 160, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-image img:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(44, 90, 160, 0.25);
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            background: linear-gradient(135deg, #2c5aa0, #1e3d6f);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .highlight {
+            color: #2c5aa0;
+            position: relative;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #2c5aa0, #1e3d6f);
+            border-radius: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-text {
+            padding-right: 2rem;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .hero-image {
+            animation: fadeInRight 1s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2c5aa0, #1e3d6f);
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(44, 90, 160, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(44, 90, 160, 0.4);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Secure Upload Section Styles */
+        .secure-upload {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .upload-button {
+            display: inline-block;
+            background: #2c5aa0;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .upload-button:hover {
+            background: #1e3d6f;
+        }
+
+        .upload-button:focus-visible {
+            outline: 3px solid #2c5aa0;
+            outline-offset: 2px;
+        }
+
+        .fallback-url {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+            font-size: 0.9rem;
+            color: #666;
+            word-break: break-all;
+            margin-top: 1rem;
+        }
+
+        /* Accordion Styles */
+        .accordion {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: #e9ecef;
+        }
+
+        .accordion-header:focus-visible {
+            outline: 3px solid #2c5aa0;
+            outline-offset: -3px;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 0 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 200px;
+            padding: 1rem;
+        }
+
+        .accordion-content ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .accordion-content li {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .upload-button {
+                width: 100%;
+                text-align: center;
+                display: block;
+            }
+        }
+
+        .services {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c5aa0;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                gap: 3rem;
+            }
+
+            .hero h2 {
+                font-size: 3rem;
+            }
+
+            .hero-image img {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .hero-text {
+                padding-right: 0;
+                order: 2;
+            }
+
+            .hero-image {
+                order: 1;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .hero-image img {
+                height: 300px;
+                border-radius: 15px;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-image img {
+                height: 250px;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Vicky Zhang CPA</h1>
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#home">Homepage</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#secure-upload">Secure Upload</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Welcome to<br><span class="highlight">Vicky Zhang CPA!</span></h2>
+                    <p class="hero-subtitle">Empowering small business and individuals with expert accounting and tax solutions</p>
+                    <p class="hero-description">
+                        Vicky Zhang CPA is a trusted accounting firm based in Fort Wayne, Indiana, serving clients throughout the region and beyond.
+                        I specialize in providing expert services to help small businesses and individuals navigate today's digital
+                        landscape. My expertise includes tax preparation/planning, personalized accounting solutions,
+                        and growth-oriented advisory support. I am fluent in English and Mandarin.
+                    </p>
+                    <p>To get a quote, we kindly ask you to finish a short prospective client survey.</p>
+                    <a href="#quote" class="cta-button">Start Here</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.pexels.com/photos/6794284/pexels-photo-6794284.jpeg"
+                         alt="Professional accounting workspace with calculator, documents, and financial charts">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Core Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Personal Taxes</h3>
+                    <p>We help you file your individual tax returns to maximize deductions and minimize risks. We can also help implement practical tax planning solutions and anticipate tax issues.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Business Taxes</h3>
+                    <p>Our business tax service helps streamline your company's tax compliance. We also advise on tax-efficient business structures and strategies to support your company's growth and financial health.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Accounting / Bookkeeping</h3>
+                    <p>We provide value to your business by maintaining accurate financial records, ensuring tax compliance, and offering insights that drive informed decision-making and growth.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Consulting</h3>
+                    <p>We'll take you beyond the numbers with deep analysis and strategic guidance that enables you to make sound, smart personal and business decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section id="quote" style="background: #f8f9fa; padding: 80px 0; text-align: center;">
+        <div class="container">
+            <h2 class="section-title">Get a Quote</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Thank you for considering Vicky Zhang CPA for your accounting needs!</p>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <p style="margin-bottom: 1.5rem;">
+                    To provide you with an accurate quote tailored to your needs, we kindly ask you to complete a short
+                    prospective client survey.
+                </p>
+                <p style="margin-bottom: 1.5rem;">
+                    The survey helps us understand your specific requirements so we can offer the best solutions for you. 
+                    It only takes a few minutes to complete!
+                </p>
+                <p style="margin-bottom: 2rem; font-weight: 600;">Looking forward to working with you!</p>
+
+                <!-- Quote Button Options -->
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <!-- Option 1: Email directly with fallback -->
+                    <button onclick="handleEmailClick()" class="cta-button">Email for Quote</button>
+
+                    <!-- Option 2: Phone call with smart detection -->
+                    <button onclick="handlePhoneClick()" class="cta-button" style="background: #28a745; border: none; cursor: pointer;">Call for Quote</button>
+
+                    <!-- Option 3: Simple form -->
+                    <button onclick="showQuoteForm()" class="cta-button" style="background: #17a2b8; border: none; cursor: pointer;">Fill Out Form</button>
+                </div>
+
+                <!-- Email fallback info (hidden by default) -->
+                <div id="email-info" style="display: none; margin-top: 2rem; padding: 1.5rem; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2c5aa0;">
+                    <h4 style="margin-bottom: 1rem; color: #2c5aa0;">📧 Email Us Directly</h4>
+                    <p style="margin-bottom: 1rem;"><strong>Email:</strong> <span id="email-address" style="color: #2c5aa0; font-weight: 600;">zhangfan.goodnews@gmail.com</span></p>
+                    <p style="margin-bottom: 1rem;"><strong>Subject:</strong> Quote Request</p>
+                    <p style="margin-bottom: 1rem;"><strong>Message:</strong> Hello, I would like to request a quote for your services. Please contact me with more information about:</p>
+                    <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                        <li>Type of service needed (Personal Taxes, Business Taxes, Bookkeeping, Consulting)</li>
+                        <li>Your business type (if applicable)</li>
+                        <li>Timeline for services</li>
+                        <li>Any specific questions or requirements</li>
+                    </ul>
+                    <button onclick="copyEmail()" style="background: #2c5aa0; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; margin-right: 1rem;">Copy Email Address</button>
+                    <button onclick="hideEmailInfo()" style="background: #6c757d; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer;">Close</button>
+                </div>
+
+                <!-- Phone fallback info (hidden by default) -->
+                <div id="phone-info" style="display: none; margin-top: 2rem; padding: 1.5rem; background: #e8f5e8; border-radius: 8px; border-left: 4px solid #28a745;">
+                    <h4 style="margin-bottom: 1rem; color: #28a745;">📞 Call Us Directly</h4>
+                    <p style="margin-bottom: 1rem;"><strong>Phone:</strong> <span id="phone-number" style="color: #28a745; font-weight: 600; font-size: 1.2rem;">(832) 359-5579</span></p>
+                    <p style="margin-bottom: 1rem;"><strong>Best Times to Call:</strong></p>
+                    <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                        <li>Monday - Friday: 9:00 AM - 5:00 PM (EST)</li>
+                        <li>Saturday: 10:00 AM - 2:00 PM (EST)</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                    <p style="margin-bottom: 1rem;"><strong>What to Mention:</strong></p>
+                    <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                        <li>That you're calling for a quote</li>
+                        <li>Type of service you need</li>
+                        <li>Your business type (if applicable)</li>
+                        <li>Your preferred contact method for follow-up</li>
+                    </ul>
+                    <button onclick="copyPhone()" style="background: #28a745; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; margin-right: 1rem;">Copy Phone Number</button>
+                    <button onclick="hidePhoneInfo()" style="background: #6c757d; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer;">Close</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="padding: 80px 0;">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">
+                    With years of experience in accounting and tax services, we provide personalized solutions
+                    for individuals and small businesses in Fort Wayne, Indiana and surrounding areas. Our professional
+                    approach allows us to serve clients efficiently while maintaining the highest standards of service.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.7;">
+                    We understand that every client has unique needs, and we're committed to providing
+                    tailored solutions that help you achieve your financial goals in the Fort Wayne community.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Form (Hidden by default) -->
+    <section id="quote-form" style="display: none; background: #fff; padding: 80px 0; border-top: 3px solid #2c5aa0;">
+        <div class="container">
+            <h2 class="section-title">Request a Quote</h2>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <form id="quoteForm" style="background: #f8f9fa; padding: 2rem; border-radius: 10px;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Name *</label>
+                        <input type="text" name="name" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email *</label>
+                        <input type="email" name="email" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Phone</label>
+                        <input type="tel" name="phone" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Service Needed *</label>
+                        <select name="service" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                            <option value="">Select a service...</option>
+                            <option value="personal-taxes">Personal Taxes</option>
+                            <option value="business-taxes">Business Taxes</option>
+                            <option value="bookkeeping">Accounting/Bookkeeping</option>
+                            <option value="consulting">Consulting</option>
+                            <option value="multiple">Multiple Services</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Business Type</label>
+                        <select name="business-type" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                            <option value="">Select business type...</option>
+                            <option value="individual">Individual/Personal</option>
+                            <option value="sole-proprietorship">Sole Proprietorship</option>
+                            <option value="llc">LLC</option>
+                            <option value="corporation">Corporation</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="nonprofit">Nonprofit</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Additional Details</label>
+                        <textarea name="details" rows="4" placeholder="Please describe your specific needs, timeline, or any questions you have..." style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; resize: vertical;"></textarea>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="submit" class="cta-button" style="margin-right: 1rem;">Submit Quote Request</button>
+                        <button type="button" onclick="hideQuoteForm()" style="background: #6c757d; color: white; padding: 15px 30px; border: none; border-radius: 5px; font-weight: 600; cursor: pointer;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secure Upload Section -->
+    <section id="secure-upload" class="secure-upload">
+        <div class="container">
+            <h2 class="section-title">Secure Document Upload</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem; color: #666;">
+                    Upload W-2s, 1099s, bills, bank/credit statements, and other financial documents.
+                    Your files go directly to our encrypted business vault.
+                </p>
+
+                <!-- TODO: Replace with your actual Synology File Request link -->
+                <a href="http://ajgoodnews.quickconnect.to/sharing/gnF4xTaAg"
+                   class="upload-button"
+                   target="_blank"
+                   rel="noopener">
+                    Open Secure Upload Portal
+                </a>
+
+                <div class="fallback-url">
+                    <strong>Direct link:</strong> http://ajgoodnews.quickconnect.to/sharing/gnF4xTaAg
+                </div>
+
+                <!-- Accordion for file format information -->
+                <div class="accordion">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        What can I upload?
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <ul>
+                            <li><strong>PDF files</strong> - Tax documents, statements, receipts</li>
+                            <li><strong>Microsoft Office</strong> - DOCX, XLSX files</li>
+                            <li><strong>Images</strong> - JPG, PNG photos of documents</li>
+                            <li><strong>File size limit:</strong> Maximum 50 MB per file</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: #f8f9fa; padding: 80px 0;">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div style="text-align: center;">
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Ready to get started? We'd love to hear from you!</p>
+                <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+                    <strong>Email:</strong> <a href="mailto:zhangfan.goodnews@gmail.com" style="color: #2c5aa0;">zhangfan.goodnews@gmail.com</a>
+                </p>
+                <p style="font-size: 1.1rem;">
+                    <strong>Phone:</strong> <a href="tel:(832)359-5579" style="color: #2c5aa0;">(832) 359-5579</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vicky Zhang CPA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Handle email click with fallback
+        function handleEmailClick() {
+            // Try to open email client first
+            const emailLink = "mailto:zhangfan.goodnews@gmail.com?subject=Quote Request&body=Hello, I would like to request a quote for your services. Please contact me with more information.";
+
+            // Create a temporary link and try to click it
+            const tempLink = document.createElement('a');
+            tempLink.href = emailLink;
+            tempLink.style.display = 'none';
+            document.body.appendChild(tempLink);
+
+            try {
+                tempLink.click();
+                // If successful, show a brief message
+                setTimeout(() => {
+                    if (confirm('Did your email client open? If not, click OK to see the email address and instructions.')) {
+                        showEmailInfo();
+                    }
+                }, 1000);
+            } catch (error) {
+                // If failed, show the email info
+                showEmailInfo();
+            }
+
+            document.body.removeChild(tempLink);
+        }
+
+        // Show email information
+        function showEmailInfo() {
+            document.getElementById('email-info').style.display = 'block';
+            document.getElementById('email-info').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        // Hide email information
+        function hideEmailInfo() {
+            document.getElementById('email-info').style.display = 'none';
+        }
+
+        // Handle phone click with device detection
+        function handlePhoneClick() {
+            const phoneNumber = "(832) 359-5579";
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+            if (isMobile) {
+                // On mobile devices, try to open phone dialer
+                window.location.href = "tel:+18323595579";
+            } else {
+                // On desktop, show phone information
+                showPhoneInfo();
+            }
+        }
+
+        // Show phone information
+        function showPhoneInfo() {
+            document.getElementById('phone-info').style.display = 'block';
+            document.getElementById('phone-info').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        // Hide phone information
+        function hidePhoneInfo() {
+            document.getElementById('phone-info').style.display = 'none';
+        }
+
+        // Copy phone number to clipboard
+        function copyPhone() {
+            const phone = '(832) 359-5579';
+            navigator.clipboard.writeText(phone).then(() => {
+                alert('Phone number copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = phone;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Phone number copied to clipboard!');
+            });
+        }
+
+        // Copy email address to clipboard
+        function copyEmail() {
+            const email = 'zhangfan.goodnews@gmail.com';
+            navigator.clipboard.writeText(email).then(() => {
+                alert('Email address copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = email;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Email address copied to clipboard!');
+            });
+        }
+
+        // Show quote form
+        function showQuoteForm() {
+            document.getElementById('quote-form').style.display = 'block';
+            document.getElementById('quote-form').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Hide quote form
+        function hideQuoteForm() {
+            document.getElementById('quote-form').style.display = 'none';
+        }
+
+        // Handle form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('quoteForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    // Get form data
+                    const formData = new FormData(form);
+                    const name = formData.get('name');
+                    const email = formData.get('email');
+                    const phone = formData.get('phone');
+                    const service = formData.get('service');
+                    const businessType = formData.get('business-type');
+                    const details = formData.get('details');
+
+                    // Create email body
+                    let emailBody = `New Quote Request from ${name}\n\n`;
+                    emailBody += `Email: ${email}\n`;
+                    emailBody += `Phone: ${phone || 'Not provided'}\n`;
+                    emailBody += `Service Needed: ${service}\n`;
+                    emailBody += `Business Type: ${businessType || 'Not specified'}\n`;
+                    emailBody += `Additional Details: ${details || 'None provided'}\n`;
+
+                    // Create mailto link
+                    const subject = `Quote Request from ${name}`;
+                    const mailtoLink = `mailto:zhangfan.goodnews@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
+                    // Open email client
+                    window.location.href = mailtoLink;
+
+                    // Show success message
+                    alert('Thank you for your quote request! Your email client should open with the pre-filled information. If it doesn\'t open automatically, please email us directly at zhangfan.goodnews@gmail.com');
+
+                    // Hide form
+                    hideQuoteForm();
+
+                    // Reset form
+                    form.reset();
+                });
+            }
+        });
+
+        // Accordion toggle function
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.accordion-icon');
+
+            // Toggle active class on header
+            header.classList.toggle('active');
+
+            // Toggle content visibility
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+            } else {
+                content.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
